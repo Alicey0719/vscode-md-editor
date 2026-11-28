@@ -2,5 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "Milkdown packages pin each other's exact versions; updating them one by one leaves mixed copies that break Milkdown's ctx at runtime.",
+      "matchPackageNames": ["@milkdown/**"],
+      "groupName": "milkdown"
+    },
+    {
+      "description": "Types for the Node.js inside the oldest supported VS Code (engines.vscode ^1.90 ships Node 20), not the Node used to build.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "20.x"
+    }
   ]
 }
