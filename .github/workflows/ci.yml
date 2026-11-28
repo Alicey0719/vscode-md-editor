@@ -1,0 +1,37 @@
+name: CI
+
+# Build check for every push to main and every pull request (Renovate's
+# included), so a broken build shows up before a release tag is pushed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      # Same steps as the release workflow, minus attaching the .vsix.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build (production)
+        run: npm run build:prod
+
+      - name: Package .vsix
+        run: npx vsce package --out mdEditor.vsix
